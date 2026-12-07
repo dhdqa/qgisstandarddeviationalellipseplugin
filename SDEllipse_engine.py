@@ -290,7 +290,7 @@ class Worker(QtCore.QObject):
             percentage_new = (self.processed * 100) / self.feature_count
             if percentage_new > self.percentage:
                 self.percentage = percentage_new
-                self.progress.emit(int(self.percentage))
+                self.progress.emit(round(self.percentage))
 
     def kill(self):
         '''Kill the thread by setting the abort flag'''
